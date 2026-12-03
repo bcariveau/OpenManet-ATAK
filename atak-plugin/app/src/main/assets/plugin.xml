@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin>
+    <extension
+        type="transapps.maps.plugin.lifecycle.Lifecycle"
+        impl="com.openmanet.halowptt.plugin.HalowPttLifecycle"
+        singleton="true" />
+    <extension
+        type="transapps.maps.plugin.tool.Tool"
+        impl="com.openmanet.halowptt.plugin.HalowPttTool"
+        singleton="true" />
+</plugin>

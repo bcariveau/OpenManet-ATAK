@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HaLow PTT</string>
+    <string name="app_desc">Push-to-talk over Wi-Fi HaLow with a Pi speaker-mic node: talkgroups, link-adaptive voice, and active-speaker map callouts.</string>
+    <string name="hp_searching">Searching for speaker-mic node…</string>
+    <string name="hp_ptt_idle">HOLD TO TALK</string>
+    <string name="hp_ptt_tx">TRANSMITTING</string>
+    <string name="hp_ptt_tot">TIME-OUT — RELEASE</string>
+    <string name="hp_talking_header">On the air</string>
+    <string name="hp_link_header">HaLow link</string>
+    <string name="hp_settings_header">Node settings</string>
+    <string name="hp_host_hint">Node IP (blank = auto-discover)</string>
+    <string name="hp_token_hint">Shared token (optional)</string>
+    <string name="hp_apply">Apply</string>
+</resources>

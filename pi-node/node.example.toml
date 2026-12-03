@@ -1,0 +1,59 @@
+# HaLow PTT node config. Install to /etc/halowptt/node.toml
+
+[node]
+name = "pi-ptt-1"            # fallback callsign until the ATAK plugin connects
+
+[audio]
+backend = "alsa"             # "alsa", or "null" for testing with no sound card
+# CM108/CM119 USB sound cards usually enumerate as CARD=Device. Check with `arecord -L`.
+capture_device = "plughw:CARD=Device,DEV=0"
+playback_device = "plughw:CARD=Device,DEV=0"
+sample_rate = 16000
+half_duplex = true           # mute the speaker while transmitting
+volume = 1.0
+
+[buttons]
+# Where the speaker-mic's PTT switch is wired:
+#   "evdev" - to the USB sound card's HID button pins (shows up as a keyboard key)
+#   "gpio"  - to a Pi GPIO pin and ground
+#   "stdin" - press Enter to toggle, for bench testing
+#   "none"  - on-screen PTT in ATAK only
+backend = "evdev"
+device = "C-Media"           # substring of the input device name, or /dev/input/eventN
+[buttons.keys]               # find codes with: sudo evtest
+KEY_VOLUMEDOWN = "ptt"
+KEY_VOLUMEUP = "tg_next"
+# [buttons.pins]             # for backend = "gpio" (BCM pin numbers)
+# 17 = "ptt"
+# 27 = "tg_next"
+# 22 = "tg_prev"
+
+[mesh]
+talkgroup = 1                # TG N = multicast group 239.77.0.N
+voice_port = 47200
+ctrl_port = 47201
+multicast_ttl = 2
+iface_ip = "0.0.0.0"         # set to the Pi's wlan0 IP if it has several interfaces
+tot_s = 60                   # transmit time-out timer
+
+[phone]
+port = 47100
+token = ""                   # optional shared secret; must match the ATAK plugin setting
+
+[link]
+# Pull HaLow station stats from the HT-HD01. Leave empty if the dongle has no SSH;
+# the node then adapts bitrate from measured voice packet loss alone.
+# Use a key-based, non-interactive login (see README) so this never prompts.
+station_cmd = ""
+# station_cmd = "ssh -o BatchMode=yes -o ConnectTimeout=3 root@10.42.0.1 iw dev wlan0 station dump"
+survey_cmd = ""
+# survey_cmd = "ssh -o BatchMode=yes -o ConnectTimeout=3 root@10.42.0.1 iw dev wlan0 survey dump"
+noise_floor_dbm = -101       # used when the survey gives no noise figure
+mode = "best"                # rate on best ("best") or weakest ("worst") active neighbour
+interval_s = 2.0
+
+[link.policy]
+high_snr_db = 18
+med_snr_db = 10
+med_loss_pct = 3
+low_loss_pct = 10

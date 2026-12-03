@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Handheld speaker-mic with radio waves -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="32dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M7,6h7a2,2 0,0 1,2 2v12a2,2 0,0 1,-2 2H7a2,2 0,0 1,-2 -2V8a2,2 0,0 1,2 -2zM7.5,9v5h6V9zM8,16v1.2h5V16zM8,18.3v1.2h5v-1.2zM10,2h1.5v4H10z"/>
+    <path android:fillColor="#FF00E676"
+        android:pathData="M17.5,8.2a5,5 0,0 1,0 7.1l-1,-1a3.6,3.6 0,0 0,0 -5.1zM19.6,6.1a8,8 0,0 1,0 11.3l-1,-1a6.6,6.6 0,0 0,0 -9.3z"/>
+</vector>
